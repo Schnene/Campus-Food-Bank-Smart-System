@@ -69,3 +69,34 @@ body {
 .food-icon {
   font-size: 2.5rem;
 }
+.welcome-section{
+    text-align:center;
+    margin:40px 0;
+}
+
+.welcome-section h1{
+    font-size:3rem;
+    color:#8B0000;
+}
+
+.welcome-section p{
+    font-size:1.1rem;
+    margin-top:10px;
+}.welcome-section h1{
+    font-size:3rem;
+    font-weight:700;
+    color:#8B0000;
+}
+
+.welcome-section p{
+    font-size:1.1rem;
+}
+
+.card{
+    border-radius:15px;
+}
+
+.card h3{
+    color:#dc3545;
+    font-weight:bold;
+}
