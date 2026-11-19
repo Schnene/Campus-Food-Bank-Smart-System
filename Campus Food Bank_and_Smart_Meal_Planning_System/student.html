@@ -1,220 +1,163 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Campus Food Bank - Student</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Food Bank</title>
 
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-
-  <link href="style.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
 </head>
 
 <body>
 
-  <!-- NAVIGATION -->
-  <nav class="navbar px-3 py-2">
-    <span class="fw-bold">Campus Food Bank</span>
+    <nav class="navbar px-4 py-3">
 
-    <div class="d-flex gap-2 align-items-center">
+        <h3>Campus Food Bank</h3>
 
-      <span class="small d-none d-sm-inline">
-        Hi, <b id="userName"></b>
-      </span>
+        <div>
 
-      <button class="btn btn-red btn-sm" onclick="showPage('inventory')">
-        Inventory
-      </button>
+            Hi, <b id="userName"></b>
 
-      <button class="btn btn-red btn-sm" onclick="showPage('list')">
-        <i class="bi bi-cart3"></i>
-        Shopping List
-        <span class="badge bg-light text-dark" id="listCount">0</span>
-      </button>
+            <button class="btn btn-danger btn-sm"
+                onclick="showPage('inventory')">
+                Inventory
+            </button>
 
-      <button class="btn btn-outline-dark btn-sm" onclick="logout()">
-        Logout
-      </button>
+            <button class="btn btn-danger btn-sm"
+                onclick="showPage('list')">
 
-    </div>
-  </nav>
+                Shopping List
+                <span id="listCount">0</span>
 
+            </button>
 
-  <!-- INVENTORY PAGE -->
-  <div class="container py-4" id="inventoryPage">
+            <button class="btn btn-outline-dark btn-sm"
+                onclick="logout()">
 
-    <!-- WELCOME SECTION -->
-    <section class="welcome-section text-center mb-4">
+                Logout
 
-     <div class="text-center mb-4">
+            </button>
 
-    <h1 class="dark-red fw-bold">
-        Welcome Back,
-        <span id="welcomeUser">Student</span>!
-    </h1>
+        </div>
 
-    <p class="text-muted">
-        Browse available food items and build your shopping list.
-    </p>
+    </nav>
 
-</div>
+    <div class="container mt-4" id="inventoryPage">
 
+        <div class="text-center mb-4">
 
+            <h1>
+                Welcome Back,
+                <span id="welcomeUser"></span>!
+            </h1>
 
-    </section>
-    <div class="row text-center mb-4">
+            <p>
+                Browse available food items and create your shopping list.
+            </p>
 
-    <div class="col-md-6 mb-3">
-        <div class="card shadow-sm">
-            <div class="card-body">
+        </div>
 
-                <h3 id="totalItems">0</h3>
+        <div class="row mb-4">
 
-                <p class="mb-0">
-                    Available Items
-                </p>
+            <div class="col-md-6">
+
+                <div class="card stats-card">
+
+                    <h3 id="totalItems">0</h3>
+
+                    <p>Available Items</p>
+
+                </div>
 
             </div>
-        </div>
-    </div>
 
-    <div class="col-md-6 mb-3">
-        <div class="card shadow-sm">
-            <div class="card-body">
+            <div class="col-md-6">
 
-                <h3 id="shoppingCount">0</h3>
+                <div class="card stats-card">
 
-                <p class="mb-0">
-                    Shopping List Items
-                </p>
+                    <h3 id="shoppingCount">0</h3>
+
+                    <p>Shopping List Items</p>
+
+                </div>
 
             </div>
+
         </div>
-    </div>
 
-</div>
+        <div class="input-group mb-4">
 
+            <input type="text"
+                id="search"
+                class="form-control"
+                placeholder="Search food items...">
 
+            <button class="btn btn-secondary"
+                onclick="clearSearch()">
 
-    <!-- DASHBOARD STATS -->
-    <div class="row mb-4 text-center">
+                Clear
 
-      <div class="col-md-4 mb-3">
-        <div class="card shadow-sm border-0">
-          <div class="card-body">
-            <h3 id="totalItems">120</h3>
-            <p class="mb-0">Available Items</p>
-          </div>
+            </button>
+
         </div>
-      </div>
 
-      <div class="col-md-4 mb-3">
-        <div class="card shadow-sm border-0">
-          <div class="card-body">
-            <h3>8</h3>
-            <p class="mb-0">Categories</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-4 mb-3">
-        <div class="card shadow-sm border-0">
-          <div class="card-body">
-            <h3 id="listTotal">0</h3>
-            <p class="mb-0">Shopping List Items</p>
-          </div>
-        </div>
-      </div>
+        <div class="row" id="foodGrid"></div>
 
     </div>
 
+    <div class="container mt-4 d-none" id="listPage">
 
-    <!-- SEARCH BAR -->
-    <div class="input-group search-box mx-auto mb-4">
+        <h2 class="mb-3">
+            Shopping List
+        </h2>
 
-      <span class="input-group-text bg-white">
-        <i class="bi bi-search"></i>
-      </span>
+        <table class="table">
 
-      <input
-        type="text"
-        class="form-control"
-        id="search"
-        placeholder="Type here to search food items..."
-      >
+            <thead>
 
-      <button class="btn bg-white" onclick="clearSearch()">
-        <i class="bi bi-x-lg"></i>
-      </button>
+                <tr>
+                    <th>Item</th>
+                    <th>Category</th>
+                    <th>Quantity</th>
+                    <th></th>
+                </tr>
 
-    </div>
+            </thead>
 
+            <tbody id="listBody"></tbody>
 
-    <!-- INVENTORY GRID -->
-    <div class="row g-3" id="foodGrid"></div>
+        </table>
 
-  </div>
+        <p id="emptyMsg">
+            Your shopping list is empty.
+        </p>
 
+        <button class="btn btn-danger"
+            onclick="clearList()">
 
-  <!-- SHOPPING LIST PAGE -->
-  <div class="container py-4 d-none" id="listPage">
+            Clear List
 
-    <h1 class="text-center dark-red mb-4">
-      Shopping List
-    </h1>
-
-    <div class="card p-3 shadow-sm">
-
-      <table class="table align-middle mb-0">
-
-        <thead>
-          <tr>
-            <th>Item</th>
-            <th>Category</th>
-            <th style="width:140px">Quantity</th>
-            <th></th>
-          </tr>
-        </thead>
-
-        <tbody id="listBody"></tbody>
-
-      </table>
-
-      <p class="text-center text-muted my-3 d-none" id="emptyMsg">
-        Your shopping list is empty.
-      </p>
-
-      <div class="text-end mt-2">
-
-        <button
-          class="btn btn-outline-danger btn-sm"
-          onclick="clearList()"
-        >
-          Clear List
         </button>
 
-      </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+
+        <div class="toast" id="toast">
+
+            <div class="toast-body"
+                id="toastText"></div>
+
+        </div>
 
     </div>
 
-  </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-
-  <!-- TOAST -->
-  <div class="toast-container position-fixed bottom-0 end-0 p-3">
-
-    <div id="toast" class="toast text-bg-dark">
-      <div class="toast-body" id="toastText"></div>
-    </div>
-
-  </div>
-
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-  <script src="student.js"></script>
+    <script src="student.js"></script>
 
 </body>
+
 </html>

@@ -1,27 +1,20 @@
-// =========================================
-// USER VALIDATION
-// =========================================
+// User Login Check
 
-let user = localStorage.getItem("currentUser""schneader");
+let user = localStorage.getItem("currentUser") || "Schneader";
 
-if (!user) {
-    window.location.href = "index.html";
-}
-
-// Display user name
 document.getElementById("userName").textContent = user;
 
-const welcomeUser = document.getElementById("welcomeUser");
+let welcomeUser = document.getElementById("welcomeUser");
 
 if (welcomeUser) {
     welcomeUser.textContent = user;
 }
 
-// =========================================
-// INVENTORY DATA
-// =========================================
 
-let defaultInventory = [
+// Inventory
+
+let inventory = JSON.parse(localStorage.getItem("inventory")) || [
+
     { id: 1, name: "Rice", category: "Grains", quantity: 10 },
     { id: 2, name: "Pasta", category: "Grains", quantity: 15 },
     { id: 3, name: "Beans", category: "Canned Goods", quantity: 20 },
@@ -31,33 +24,25 @@ let defaultInventory = [
     { id: 7, name: "Carrots", category: "Vegetables", quantity: 18 },
     { id: 8, name: "Bell Peppers", category: "Vegetables", quantity: 12 },
     { id: 9, name: "Bread", category: "Bakery", quantity: 8 },
-    { id: 10, name: "Eggs", category: "Dairy", quantity: 30 },
-    { id: 11, name: "Apples", category: "Fruits", quantity: 22 },
-    { id: 12, name: "Canned Tuna", category: "Canned Goods", quantity: 14 }
-];
+    { id: 10, name: "Eggs", category: "Dairy", quantity: 30 }
 
-let inventory =
-    JSON.parse(localStorage.getItem("inventory")) ||
-    defaultInventory;
+];
 
 localStorage.setItem(
     "inventory",
     JSON.stringify(inventory)
 );
 
-// =========================================
-// SHOPPING LIST
-// =========================================
+
+// Shopping List
 
 let listKey = "list_" + user;
 
 let shoppingList =
-    JSON.parse(localStorage.getItem(listKey)) ||
-    [];
+    JSON.parse(localStorage.getItem(listKey)) || [];
 
-// =========================================
-// SAVE SHOPPING LIST
-// =========================================
+
+// Save Shopping List
 
 function saveList() {
 
@@ -69,115 +54,115 @@ function saveList() {
     document.getElementById("listCount").textContent =
         shoppingList.length;
 
-    const shoppingCount =
+    let count =
         document.getElementById("shoppingCount");
 
-    if (shoppingCount) {
-        shoppingCount.textContent =
+    if (count) {
+        count.textContent =
             shoppingList.length;
     }
+
 }
 
-// =========================================
-// TOAST NOTIFICATIONS
-// =========================================
 
-function showToast(text) {
+// Toast Message
+
+function showToast(message) {
 
     document.getElementById("toastText").textContent =
-        text;
+        message;
 
     bootstrap.Toast.getOrCreateInstance(
-        document.getElementById("toast"),
-        { delay: 1500 }
+        document.getElementById("toast")
     ).show();
+
 }
 
-// =========================================
-// DISPLAY FOOD INVENTORY
-// =========================================
+
+// Display Inventory
 
 function showFood() {
 
-    let text = document
-        .getElementById("search")
+    let search =
+        document.getElementById("search")
         .value
         .toLowerCase();
 
-    let items = inventory.filter(item =>
-        item.name.toLowerCase().includes(text) ||
-        item.category.toLowerCase().includes(text)
-    );
+    let foods =
+        inventory.filter(food =>
 
-    let grid =
+            food.name.toLowerCase()
+            .includes(search)
+
+            ||
+
+            food.category.toLowerCase()
+            .includes(search)
+
+        );
+
+    let foodGrid =
         document.getElementById("foodGrid");
 
-    if (items.length === 0) {
+    if (foods.length === 0) {
 
-        grid.innerHTML =
-            '<p class="text-center">No food items found.</p>';
+        foodGrid.innerHTML =
+            "<p>No food items found.</p>";
 
         return;
     }
 
-    grid.innerHTML = items.map(item => `
+    foodGrid.innerHTML =
+        foods.map(food => `
 
-        <div class="col-md-4 col-lg-3">
+        <div class="col-md-4">
 
-            <div class="card shadow-sm h-100">
+            <div class="card shadow-sm p-3">
 
-                <div class="card-body">
+                <h5 class="text-danger">
+                    ${food.name}
+                </h5>
 
-                    <h5 class="fw-bold text-danger">
-                        ${item.name}
-                    </h5>
+                <p>
+                    Category: ${food.category}
+                </p>
 
-                    <hr>
+                <p>
+                    Available: ${food.quantity}
+                </p>
 
-                    <p>
-                        <strong>Category:</strong>
-                        ${item.category}
-                    </p>
+                <button
+                    class="btn btn-danger"
+                    onclick="addToList(${food.id})">
 
-                    <p>
-                        <strong>Available:</strong>
-                        ${item.quantity}
-                    </p>
+                    Add To List
 
-                    <button
-                        class="btn btn-danger w-100"
-                        onclick="addToList(${item.id})">
-
-                        Add To List
-
-                    </button>
-
-                </div>
+                </button>
 
             </div>
 
         </div>
 
     `).join("");
+
 }
 
-// =========================================
-// ADD TO SHOPPING LIST
-// =========================================
+
+// Add Item
 
 function addToList(id) {
 
     let food =
-        inventory.find(item => item.id === id);
+        inventory.find(food => food.id === id);
 
-    let existingItem =
-        shoppingList.find(item => item.id === id);
+    let item =
+        shoppingList.find(food => food.id === id);
 
-    if (existingItem) {
+    if (item) {
 
-        if (existingItem.quantity < food.quantity) {
+        if (item.quantity < food.quantity) {
 
-            existingItem.quantity++;
+            item.quantity++;
 
         } else {
 
@@ -191,10 +176,12 @@ function addToList(id) {
     } else {
 
         shoppingList.push({
+
             id: food.id,
             name: food.name,
             category: food.category,
             quantity: 1
+
         });
 
     }
@@ -202,106 +189,80 @@ function addToList(id) {
     saveList();
 
     showToast(
-        food.name +
-        " added to shopping list."
+        food.name + " added."
     );
+
 }
 
-// =========================================
-// DISPLAY SHOPPING LIST
-// =========================================
+
+// Show Shopping List
 
 function showList() {
 
-    let body =
+    let listBody =
         document.getElementById("listBody");
 
-    document
-        .getElementById("emptyMsg")
+    document.getElementById("emptyMsg")
         .classList.toggle(
             "d-none",
             shoppingList.length > 0
         );
 
-    body.innerHTML = shoppingList.map(item => {
+    listBody.innerHTML =
+        shoppingList.map(item => `
 
-        let max =
-            inventory.find(
-                inv => inv.id === item.id
-            ).quantity;
+        <tr>
 
-        return `
+            <td>${item.name}</td>
 
-            <tr>
+            <td>${item.category}</td>
 
-                <td>${item.name}</td>
+            <td>
 
-                <td>${item.category}</td>
+                <input
+                    type="number"
+                    value="${item.quantity}"
+                    min="1"
+                    onchange="updateQty(${item.id}, this.value)"
+                >
 
-                <td>
+            </td>
 
-                    <input
-                        type="number"
-                        min="1"
-                        max="${max}"
-                        value="${item.quantity}"
-                        class="form-control form-control-sm"
-                        onchange="updateQty(${item.id}, this.value)"
-                    >
+            <td>
 
-                </td>
+                <button
+                    class="btn btn-sm btn-danger"
+                    onclick="removeItem(${item.id})">
 
-                <td class="text-end">
+                    Remove
 
-                    <button
-                        class="btn btn-outline-danger btn-sm"
-                        onclick="removeItem(${item.id})">
+                </button>
 
-                        Remove
+            </td>
 
-                    </button>
+        </tr>
 
-                </td>
+    `).join("");
 
-            </tr>
-
-        `;
-
-    }).join("");
 }
 
-// =========================================
-// UPDATE QUANTITY
-// =========================================
 
-function updateQty(id, value) {
+// Update Quantity
+
+function updateQty(id, qty) {
 
     let item =
-        shoppingList.find(
-            item => item.id === id
-        );
-
-    let max =
-        inventory.find(
-            food => food.id === id
-        ).quantity;
-
-    let quantity =
-        parseInt(value) || 1;
+        shoppingList.find(item => item.id === id);
 
     item.quantity =
-        Math.min(
-            Math.max(quantity, 1),
-            max
-        );
+        parseInt(qty) || 1;
 
     saveList();
-    showList();
+
 }
 
-// =========================================
-// REMOVE ITEM
-// =========================================
+
+// Remove Item
 
 function removeItem(id) {
 
@@ -311,51 +272,48 @@ function removeItem(id) {
         );
 
     saveList();
+
     showList();
+
 }
 
-// =========================================
-// CLEAR LIST
-// =========================================
+
+// Clear List
 
 function clearList() {
 
     shoppingList = [];
 
     saveList();
+
     showList();
 
-    showToast(
-        "Shopping list cleared."
-    );
 }
 
-// =========================================
-// SEARCH
-// =========================================
+
+// Search
 
 function clearSearch() {
 
-    document.getElementById("search").value = "";
+    document.getElementById("search").value =
+        "";
 
     showFood();
+
 }
 
-// =========================================
-// PAGE NAVIGATION
-// =========================================
+
+// Switch Pages
 
 function showPage(page) {
 
-    document
-        .getElementById("inventoryPage")
+    document.getElementById("inventoryPage")
         .classList.toggle(
             "d-none",
             page !== "inventory"
         );
 
-    document
-        .getElementById("listPage")
+    document.getElementById("listPage")
         .classList.toggle(
             "d-none",
             page !== "list"
@@ -364,46 +322,39 @@ function showPage(page) {
     if (page === "list") {
         showList();
     }
+
 }
 
-// =========================================
-// LOGOUT
-// =========================================
+
+// Logout
 
 function logout() {
 
-    localStorage.removeItem("currentUser");
+    localStorage.removeItem(
+        "currentUser"
+    );
 
-    window.location.href =
-        "index.html";
+    location.href = "index.html";
+
 }
 
-// =========================================
-// DASHBOARD STATS
-// =========================================
 
-const totalItems =
-    document.getElementById("totalItems");
+// Dashboard Stats
 
-if (totalItems) {
-    totalItems.textContent =
-        inventory.length;
-}
+document.getElementById("totalItems")
+    .textContent = inventory.length;
 
-// =========================================
-// EVENT LISTENERS
-// =========================================
 
-document
-    .getElementById("search")
+// Search Listener
+
+document.getElementById("search")
     .addEventListener(
         "input",
         showFood
     );
 
-// =========================================
-// INITIALIZE PAGE
-// =========================================
+
+// Start Application
 
 showFood();
 saveList();

@@ -1,102 +1,46 @@
-body {
-  background: #ffadad;
-  font-family: "Poppins", sans-serif;
-  min-height: 100vh;
+body{
+    font-family: Arial, sans-serif;
+    background:#f8f9fa;
 }
 
-.title {
-  color: #0b0b2b;
-  font-weight: 700;
-  font-size: 3rem;
+.navbar{
+    background:#dc3545;
+    color:white;
 }
 
-.dark-red {
-  color: #a30000;
-  font-weight: 700;
+.navbar h3{
+    margin:0;
 }
 
-.red-text {
-  color: #ff3b3b;
-  font-weight: 600;
-}
-
-.form-card {
-  background: #ffe0e0;
-  border: none;
-  border-radius: 12px;
-  max-width: 420px;
-}
-
-.btn-red {
-  background: #ff3b3b;
-  color: white;
-  border: none;
-}
-
-.btn-red:hover {
-  background: #d92b2b;
-  color: white;
-}
-
-.navbar {
-  background: #ffe0e0;
-}
-
-.search-box {
-  max-width: 600px;
-  border-radius: 30px;
-  overflow: hidden;
-}
-
-.search-box .form-control,
-.search-box .input-group-text,
-.search-box .btn {
-  border: none;
-}
-
-.food-card {
-  background: #1a1a1a;
-  color: white;
-  border-radius: 10px;
-  text-align: center;
-  transition: transform 0.2s;
-}
-
-.food-card:hover {
-  transform: translateY(-4px);
-}
-
-.food-icon {
-  font-size: 2.5rem;
-}
-.welcome-section{
+.stats-card{
     text-align:center;
-    margin:40px 0;
+    padding:20px;
+    border:none;
+    box-shadow:0 2px 5px rgba(0,0,0,.1);
 }
 
-.welcome-section h1{
-    font-size:3rem;
-    color:#8B0000;
-}
-
-.welcome-section p{
-    font-size:1.1rem;
-    margin-top:10px;
-}.welcome-section h1{
-    font-size:3rem;
-    font-weight:700;
-    color:#8B0000;
-}
-
-.welcome-section p{
-    font-size:1.1rem;
-}
-
-.card{
-    border-radius:15px;
-}
-
-.card h3{
+.stats-card h3{
     color:#dc3545;
-    font-weight:bold;
+}
+
+#foodGrid .card{
+
+    margin-bottom:20px;
+
+    box-shadow:0 2px 5px rgba(0,0,0,.1);
+
+    border:none;
+
+}
+
+#foodGrid .card-body{
+    padding:20px;
+}
+
+.table{
+    background:white;
+}
+
+#emptyMsg{
+    color:gray;
 }
