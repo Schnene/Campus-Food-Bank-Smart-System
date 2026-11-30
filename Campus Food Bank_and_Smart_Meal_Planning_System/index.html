@@ -9,42 +9,60 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <link href="style.css" rel="stylesheet">
 </head>
-<body>
-  <div class="container py-5">
-    <h1 class="text-center title mb-4">Campus Food Bank</h1>
+<body class="auth-page">
+  <main class="auth-shell">
+    <h1 class="text-center title">Campus Food Bank</h1>
 
-    <div class="card form-card mx-auto p-4" id="loginBox">
-      <h4 class="text-center red-text mb-3">Welcome Back!</h4>
+    <div class="card form-card" id="loginBox">
+      <h2 class="text-center auth-heading">Welcome Back!</h2>
       <form id="loginForm">
-        <label class="form-label fw-semibold">Username</label>
-        <input type="text" class="form-control mb-3" id="loginUser" required>
-        <label class="form-label fw-semibold">Password</label>
-        <input type="password" class="form-control mb-3" id="loginPass" required>
-        <div class="d-flex gap-2">
-          <button type="submit" class="btn btn-red w-50">Login</button>
-          <button type="button" class="btn btn-red w-50" onclick="showRegister()">Register</button>
+        <p class="required-note">Fields marked with <span class="required-mark" aria-hidden="true">*</span> are required.</p>
+        <div class="auth-field">
+          <label class="form-label fw-semibold" for="loginUser">Username <span class="required-mark" aria-hidden="true">*</span></label>
+          <input type="text" class="form-control" id="loginUser" autocomplete="username" required>
+        </div>
+        <div class="auth-field">
+          <label class="form-label fw-semibold" for="loginPass">Password <span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="input-group">
+            <input type="password" class="form-control" id="loginPass" autocomplete="current-password" required>
+            <button type="button" class="btn password-toggle" data-toggle-password="loginPass" aria-controls="loginPass" aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+        </div>
+        <div class="auth-actions">
+          <button type="submit" class="btn btn-auth-primary">Login</button>
+          <button type="button" class="btn btn-auth-outline" onclick="showRegister()">Register</button>
         </div>
       </form>
-      <p class="text-center small mt-3 mb-0">Don't have an account? <a href="#" onclick="showRegister()">Register now</a></p>
+      <p class="text-center small account-prompt">Don't have an account? <a href="#" onclick="showRegister(); return false;">Register now</a></p>
       <div id="loginMsg" class="mt-3"></div>
     </div>
 
-    <div class="card form-card mx-auto p-4 d-none" id="registerBox">
-      <h4 class="text-center red-text mb-3">Welcome!</h4>
+    <div class="card form-card d-none" id="registerBox">
+      <h2 class="text-center auth-heading">Welcome!</h2>
       <form id="registerForm">
-        <label class="form-label fw-semibold">Create Username</label>
-        <input type="text" class="form-control mb-3" id="regUser" required>
-        <label class="form-label fw-semibold">Email</label>
-        <input type="email" class="form-control mb-3" id="regEmail" required>
-        <label class="form-label fw-semibold">Create Password</label>
-        <input type="password" class="form-control mb-1" id="regPass" minlength="6" required>
-        <div class="form-text mb-3">Password must be at least 6 characters.</div>
-        <button type="submit" class="btn btn-red w-100">Register</button>
+        <p class="required-note">Fields marked with <span class="required-mark" aria-hidden="true">*</span> are required.</p>
+        <div class="auth-field">
+          <label class="form-label fw-semibold" for="regUser">Create Username <span class="required-mark" aria-hidden="true">*</span></label>
+          <input type="text" class="form-control" id="regUser" autocomplete="username" required>
+        </div>
+        <div class="auth-field">
+          <label class="form-label fw-semibold" for="regEmail">Email <span class="required-mark" aria-hidden="true">*</span></label>
+          <input type="email" class="form-control" id="regEmail" autocomplete="email" required>
+        </div>
+        <div class="auth-field">
+          <label class="form-label fw-semibold" for="regPass">Create Password <span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="input-group">
+            <input type="password" class="form-control" id="regPass" minlength="6" autocomplete="new-password" aria-describedby="passwordRequirement" required>
+            <button type="button" class="btn password-toggle" data-toggle-password="regPass" aria-controls="regPass" aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+          <div class="form-text" id="passwordRequirement">Password must be at least 6 characters.</div>
+        </div>
+        <button type="submit" class="btn btn-auth-primary auth-submit">Register</button>
       </form>
-      <p class="text-center small mt-3 mb-0">Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+      <p class="text-center small account-prompt">Already have an account? <a href="#" onclick="showLogin(); return false;">Login</a></p>
       <div id="regMsg" class="mt-3"></div>
     </div>
-  </div>
+  </main>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="login.js"></script>

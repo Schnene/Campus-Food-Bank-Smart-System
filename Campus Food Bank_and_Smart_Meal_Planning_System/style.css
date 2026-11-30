@@ -44,3 +44,137 @@ body{
 #emptyMsg{
     color:gray;
 }
+
+body.auth-page{
+    min-height:100vh;
+    background:#f2f6f2;
+    color:#26352b;
+}
+
+.auth-shell{
+    width:min(100% - 2rem, 440px);
+    margin:0 auto;
+    padding:clamp(2rem, 8vh, 5rem) 0 2rem;
+}
+
+.auth-page .title{
+    color:#1e5631;
+    font-size:clamp(1.75rem, 5vw, 2.25rem);
+    font-weight:700;
+    margin:0 0 1.5rem;
+}
+
+.auth-page .form-card{
+    width:100%;
+    padding:clamp(1.25rem, 5vw, 2rem);
+    border:1px solid #e1e9e1;
+    border-radius:1rem;
+    box-shadow:0 8px 24px rgba(28, 57, 35, .09);
+}
+
+.auth-page .auth-heading{
+    color:#1e5631;
+    font-size:1.35rem;
+    font-weight:600;
+    margin:0 0 1.25rem;
+}
+
+.required-note{
+    color:#5f6e63;
+    font-size:.875rem;
+    margin:0 0 1rem;
+}
+
+.required-mark{
+    color:#c62828;
+    font-weight:700;
+}
+
+.auth-field{
+    margin-bottom:1.1rem;
+}
+
+.auth-page .form-label{
+    margin-bottom:.4rem;
+}
+
+.auth-page .form-control{
+    min-height:2.75rem;
+    border-color:#cbd6cc;
+}
+
+.auth-page .form-control:focus{
+    border-color:#39734b;
+    box-shadow:0 0 0 .2rem rgba(57, 115, 75, .16);
+}
+
+.auth-actions{
+    display:flex;
+    gap:.75rem;
+    margin-top:1.5rem;
+}
+
+.auth-page .btn-auth-primary,
+.auth-page .btn-auth-outline{
+    min-height:2.75rem;
+    width:100%;
+    font-weight:600;
+    transition:background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.auth-page .btn-auth-primary{
+    color:#fff;
+    background:#1e5631;
+    border:1px solid #1e5631;
+}
+
+.auth-page .btn-auth-primary:hover,
+.auth-page .btn-auth-primary:focus-visible{
+    color:#fff;
+    background:#164326;
+    border-color:#164326;
+}
+
+.auth-page .btn-auth-outline{
+    color:#1e5631;
+    background:#fff;
+    border:1px solid #1e5631;
+}
+
+.auth-page .btn-auth-outline:hover,
+.auth-page .btn-auth-outline:focus-visible{
+    color:#fff;
+    background:#1e5631;
+}
+
+.auth-page .password-toggle{
+    color:#1e5631;
+    background:#f7faf7;
+    border-color:#cbd6cc;
+}
+
+.auth-page .password-toggle:hover,
+.auth-page .password-toggle:focus-visible{
+    color:#164326;
+    background:#e8f0e9;
+    border-color:#39734b;
+}
+
+.auth-page .account-prompt{
+    margin:1.25rem 0 0;
+}
+
+.auth-page .account-prompt a{
+    color:#1e5631;
+    font-weight:600;
+}
+
+.auth-submit{
+    margin-top:.4rem;
+}
+
+@media (max-width:400px){
+    .auth-actions{
+        flex-direction:column;
+    }
+}

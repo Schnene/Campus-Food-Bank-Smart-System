@@ -23,6 +23,11 @@ document.getElementById("registerForm").addEventListener("submit", function (e) 
   let password = document.getElementById("regPass").value;
   let users = getUsers();
 
+  if (!username) {
+    message("regMsg", "Please enter a username.", "danger");
+    return;
+  }
+
   if (users.find(u => u.username === username)) {
     message("regMsg", "Username already taken.", "danger");
     return;
@@ -39,6 +44,12 @@ document.getElementById("loginForm").addEventListener("submit", function (e) {
   e.preventDefault();
   let username = document.getElementById("loginUser").value.trim();
   let password = document.getElementById("loginPass").value;
+
+  if (!username) {
+    message("loginMsg", "Please enter your username.", "danger");
+    return;
+  }
+
   let user = getUsers().find(u => u.username === username && u.password === password);
 
   if (!user) {
@@ -48,4 +59,15 @@ document.getElementById("loginForm").addEventListener("submit", function (e) {
 
   localStorage.setItem("currentUser", username);
   window.location.href = "student.html";
+});
+
+document.querySelectorAll("[data-toggle-password]").forEach(function (button) {
+  button.addEventListener("click", function () {
+    let input = document.getElementById(button.dataset.togglePassword);
+    let isVisible = input.type === "text";
+    input.type = isVisible ? "password" : "text";
+    button.textContent = isVisible ? "Show" : "Hide";
+    button.setAttribute("aria-label", isVisible ? "Show password" : "Hide password");
+    button.setAttribute("aria-pressed", String(!isVisible));
+  });
 });
