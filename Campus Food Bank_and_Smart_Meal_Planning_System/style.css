@@ -24,17 +24,43 @@ body{
 }
 
 #foodGrid .card{
-
-    margin-bottom:20px;
-
-    box-shadow:0 2px 5px rgba(0,0,0,.1);
-
+    height:100%;
     border:none;
-
+    box-shadow:0 2px 5px rgba(0,0,0,.1);
 }
 
 #foodGrid .card-body{
-    padding:20px;
+    display:flex;
+    flex-direction:column;
+    padding:.75rem;
+}
+
+.food-image{
+    width:100%;
+    height:150px;
+    padding:15px;
+    object-fit:contain;
+    object-position:center;
+    background:#fff;
+}
+
+.food-quantity-picker{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:.75rem;
+}
+
+.food-quantity-value{
+    min-width:2ch;
+    text-align:center;
+    font-weight:600;
+}
+
+.food-limit-warning{
+    min-height:1.5rem;
+    color:#8a5a00;
+    font-size:.875rem;
 }
 
 .table{

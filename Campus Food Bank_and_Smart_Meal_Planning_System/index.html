@@ -18,8 +18,8 @@
       <form id="loginForm">
         <p class="required-note">Fields marked with <span class="required-mark" aria-hidden="true">*</span> are required.</p>
         <div class="auth-field">
-          <label class="form-label fw-semibold" for="loginUser">Username <span class="required-mark" aria-hidden="true">*</span></label>
-          <input type="text" class="form-control" id="loginUser" autocomplete="username" required>
+          <label class="form-label fw-semibold" for="loginUsername">Username <span class="required-mark" aria-hidden="true">*</span></label>
+          <input type="text" class="form-control" id="loginUsername" autocomplete="username" maxlength="50" required>
         </div>
         <div class="auth-field">
           <label class="form-label fw-semibold" for="loginPass">Password <span class="required-mark" aria-hidden="true">*</span></label>
@@ -42,20 +42,31 @@
       <form id="registerForm">
         <p class="required-note">Fields marked with <span class="required-mark" aria-hidden="true">*</span> are required.</p>
         <div class="auth-field">
-          <label class="form-label fw-semibold" for="regUser">Create Username <span class="required-mark" aria-hidden="true">*</span></label>
-          <input type="text" class="form-control" id="regUser" autocomplete="username" required>
+          <label class="form-label fw-semibold" for="regUsername">Username <span class="required-mark" aria-hidden="true">*</span></label>
+          <input type="text" class="form-control" id="regUsername" autocomplete="username" maxlength="50" required>
         </div>
         <div class="auth-field">
-          <label class="form-label fw-semibold" for="regEmail">Email <span class="required-mark" aria-hidden="true">*</span></label>
-          <input type="email" class="form-control" id="regEmail" autocomplete="email" required>
+          <label class="form-label fw-semibold" for="regStudentId">Student ID <span class="required-mark" aria-hidden="true">*</span></label>
+          <input type="text" class="form-control" id="regStudentId" inputmode="numeric" maxlength="30" required>
+        </div>
+        <div class="auth-field">
+          <label class="form-label fw-semibold" for="regEmail">University Email <span class="required-mark" aria-hidden="true">*</span></label>
+          <input type="email" class="form-control" id="regEmail" autocomplete="email" maxlength="100" required>
         </div>
         <div class="auth-field">
           <label class="form-label fw-semibold" for="regPass">Create Password <span class="required-mark" aria-hidden="true">*</span></label>
           <div class="input-group">
-            <input type="password" class="form-control" id="regPass" minlength="6" autocomplete="new-password" aria-describedby="passwordRequirement" required>
+            <input type="password" class="form-control" id="regPass" minlength="6" maxlength="128" autocomplete="new-password" aria-describedby="passwordRequirement" required>
             <button type="button" class="btn password-toggle" data-toggle-password="regPass" aria-controls="regPass" aria-label="Show password" aria-pressed="false">Show</button>
           </div>
           <div class="form-text" id="passwordRequirement">Password must be at least 6 characters.</div>
+        </div>
+        <div class="auth-field">
+          <label class="form-label fw-semibold" for="regConfirmPass">Confirm Password <span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="input-group">
+            <input type="password" class="form-control" id="regConfirmPass" minlength="6" maxlength="128" autocomplete="new-password" required>
+            <button type="button" class="btn password-toggle" data-toggle-password="regConfirmPass" aria-controls="regConfirmPass" aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
         </div>
         <button type="submit" class="btn btn-auth-primary auth-submit">Register</button>
       </form>

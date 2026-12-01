@@ -87,23 +87,30 @@
 
         </div>
 
-        <div class="input-group mb-4">
-
-            <input type="text"
-                id="search"
-                class="form-control"
-                placeholder="Search food items...">
-
-            <button class="btn btn-secondary"
-                onclick="clearSearch()">
-
-                Clear
-
-            </button>
-
+        <div class="row g-2 mb-4">
+            <div class="col-12 col-md-8">
+                <div class="input-group">
+                    <input type="text"
+                        id="search"
+                        class="form-control"
+                        placeholder="Search food items..."
+                        aria-label="Search food items">
+                    <button class="btn btn-secondary"
+                        onclick="clearSearch()">
+                        Clear
+                    </button>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <select id="categoryFilter"
+                    class="form-select"
+                    aria-label="Filter by food category">
+                    <option value="">All categories</option>
+                </select>
+            </div>
         </div>
 
-        <div class="row" id="foodGrid"></div>
+        <div class="row g-3" id="foodGrid"></div>
 
     </div>
 
